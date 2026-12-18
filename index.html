@@ -104,4 +104,354 @@
     background: var(--carte); border: 1px solid var(--bordure); border-radius: 14px; padding: 26px;
     transition: border-color 0.2s, transform 0.2s;
   }
-  .carte:hover { border-color:
+  .carte:hover { border-color: var(--violet); transform: translateY(-3px); }
+  .carte .icone { font-size: 1.8rem; margin-bottom: 12px; }
+  .carte h3 { font-size: 1.1rem; margin-bottom: 8px; }
+  .carte p { color: var(--gris); font-size: 0.95rem; }
+
+  .deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: start; }
+  .liste { list-style: none; }
+  .liste li { padding-block: 12px; padding-inline-start: 32px; position: relative; border-bottom: 1px solid var(--bordure); }
+  .liste li::before { content: "✓"; position: absolute; inset-inline-start: 0; color: var(--cyan); font-weight: 700; }
+
+  /* Devis gratuit */
+  .devis-boite {
+    background:
+      radial-gradient(circle at 0% 0%, rgba(139, 92, 246, 0.25), transparent 50%),
+      radial-gradient(circle at 100% 100%, rgba(59, 130, 246, 0.25), transparent 50%),
+      var(--carte);
+    border: 1px solid var(--violet); border-radius: 18px; padding: 50px 40px;
+  }
+  .devis-boite .badge {
+    display: inline-block; background: var(--degrade); color: #fff; font-weight: 700;
+    padding: 6px 16px; border-radius: 20px; font-size: 0.85rem; margin-bottom: 18px;
+  }
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 30px 0 34px; }
+  .etape { background: rgba(7, 6, 15, 0.6); border: 1px solid var(--bordure); border-radius: 12px; padding: 22px; }
+  .etape .num {
+    width: 34px; height: 34px; border-radius: 50%; background: var(--degrade); color: #fff;
+    display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 12px;
+  }
+  .etape h3 { font-size: 1rem; margin-bottom: 6px; }
+  .etape p { color: var(--gris); font-size: 0.92rem; }
+
+  /* Contact */
+  .contact { text-align: center; }
+  .contact p { color: var(--gris); margin: 0 auto 30px; max-width: 560px; }
+  .email { direction: ltr; unicode-bidi: isolate; }
+
+  footer {
+    text-align: center; padding: 26px; color: var(--gris); font-size: 0.85rem;
+    background: var(--noir); border-top: 1px solid var(--bordure);
+  }
+
+  @media (max-width: 860px) {
+    nav { display: none; }
+  }
+  @media (max-width: 760px) {
+    .accueil { padding: 64px 0 54px; }
+    .accueil h1 { font-size: 1.9rem; }
+    .deux-colonnes { grid-template-columns: 1fr; gap: 30px; }
+    .etapes { grid-template-columns: 1fr; }
+    .devis-boite { padding: 34px 22px; }
+    .bouton.secondaire { margin-inline-start: 0; margin-top: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteneur">
+    <a href="#" class="logo">GBRD DigitalIA</a>
+    <div class="droite">
+      <nav>
+        <a href="#services" data-i18n="nav_services">Services</a>
+        <a href="#apropos" data-i18n="nav_about">À propos</a>
+        <a href="#engagements" data-i18n="nav_commit">Engagements</a>
+        <a href="#devis" data-i18n="nav_quote">Devis gratuit</a>
+        <a href="#contact" data-i18n="nav_contact">Contact</a>
+      </nav>
+      <div class="langues" role="group" aria-label="Langue / Language / اللغة">
+        <button type="button" data-lang="fr" class="actif">FR</button>
+        <button type="button" data-lang="en">EN</button>
+        <button type="button" data-lang="ar">ع</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Accueil -->
+  <div class="accueil">
+    <div class="conteneur">
+      <span class="etiquette" data-i18n="hero_tag">Conseil &amp; formation en intelligence artificielle</span>
+      <h1 data-i18n-html="hero_title">Aider les équipes à <span>comprendre, utiliser et sécuriser l'IA</span></h1>
+      <p data-i18n="hero_text">GBRD DigitalIA accompagne les organisations et les professionnels dans l'acculturation à l'IA, ses usages concrets, et ses enjeux de sécurité et de conformité.</p>
+      <a href="#devis" class="bouton" data-i18n="hero_btn1">Demander un devis gratuit</a>
+      <a href="#services" class="bouton secondaire" data-i18n="hero_btn2">Découvrir les services</a>
+    </div>
+  </div>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="conteneur">
+      <h2 data-i18n="serv_title">Nos services</h2>
+      <p class="intro" data-i18n="serv_intro">Des accompagnements simples et concrets, adaptés au niveau de chaque public, du débutant à l'équipe déjà équipée.</p>
+      <div class="grille">
+        <div class="carte">
+          <div class="icone">💡</div>
+          <h3 data-i18n="s1_t">Acculturation à l'IA</h3>
+          <p data-i18n="s1_p">Comprendre ce qu'est l'IA, ce qu'elle sait faire et ce qu'elle ne sait pas faire, sans jargon.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🛠️</div>
+          <h3 data-i18n="s2_t">Usages de l'IA au travail</h3>
+          <p data-i18n="s2_p">Ateliers pratiques pour utiliser les outils d'IA générative de façon efficace et responsable.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🔒</div>
+          <h3 data-i18n="s3_t">Sécurité et conformité</h3>
+          <p data-i18n="s3_p">Sensibilisation aux risques des systèmes d'IA et aux règles qui encadrent leur usage, dont l'AI Act européen.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🎓</div>
+          <h3 data-i18n="s4_t">Conception pédagogique</h3>
+          <p data-i18n="s4_p">Création de formations et de parcours d'apprentissage pour les organismes de formation et les entreprises.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- À propos -->
+  <section id="apropos" class="sombre">
+    <div class="conteneur deux-colonnes">
+      <div>
+        <h2 data-i18n="about_title">À propos</h2>
+        <p class="intro" style="margin-bottom:16px;" data-i18n="about_intro">GBRD DigitalIA intervient depuis 2020 dans la formation et la conception pédagogique.</p>
+        <p style="color:var(--gris);" data-i18n="about_text">Notre approche s'appuie sur les sciences cognitives et la psycholinguistique : comprendre comment les gens apprennent, pour rendre l'IA accessible à tous, en partant des besoins réels des apprenants et des équipes.</p>
+      </div>
+      <ul class="liste">
+        <li data-i18n="a1">6 ans d'expérience en formation et conception pédagogique</li>
+        <li data-i18n="a2">Expertise en sciences cognitives et psycholinguistique</li>
+        <li data-i18n="a3">Missions de formation pour des organismes de formation certifiés Qualiopi</li>
+        <li data-i18n="a4">Spécialisation : usages, sécurité et conformité de l'IA</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Engagements -->
+  <section id="engagements">
+    <div class="conteneur">
+      <h2 data-i18n="eng_title">Engagements</h2>
+      <p class="intro" data-i18n="eng_intro">Nous nous engageons pour une IA plus inclusive et pour la place des femmes dans la tech.</p>
+      <div class="grille">
+        <div class="carte">
+          <div class="icone">🤝</div>
+          <h3 data-i18n="e1_t">Femmes dans la tech</h3>
+          <p data-i18n="e1_p">Participation à plusieurs programmes de mentorat de femmes dans la tech.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🌐</div>
+          <h3 data-i18n="e2_t">Tech &amp; humain</h3>
+          <p data-i18n="e2_p">Engagement actif dans d'autres programmes qui relient la technologie et l'humain.</p>
+        </div>
+        <div class="carte">
+          <div class="icone">🎤</div>
+          <h3 data-i18n="e3_t">Prises de parole</h3>
+          <p data-i18n="e3_p">Interventions sur les thèmes Femmes &amp; IA et usages responsables de l'IA.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Devis gratuit -->
+  <section id="devis" class="sombre">
+    <div class="conteneur">
+      <div class="devis-boite">
+        <span class="badge" data-i18n="q_badge">🎁 Premier devis gratuit</span>
+        <h2 data-i18n="q_title">Parlons de votre projet, sans engagement</h2>
+        <p class="intro" style="margin-bottom:0;" data-i18n="q_intro">Vous avez un besoin de formation ou d'accompagnement sur l'IA ? Nous étudions votre demande et vous envoyons une proposition adaptée, gratuitement.</p>
+        <div class="etapes">
+          <div class="etape">
+            <div class="num">1</div>
+            <h3 data-i18n="st1_t">Vous nous écrivez</h3>
+            <p data-i18n="st1_p">Décrivez votre besoin en quelques lignes : public, objectifs, nombre de personnes.</p>
+          </div>
+          <div class="etape">
+            <div class="num">2</div>
+            <h3 data-i18n="st2_t">Nous échangeons</h3>
+            <p data-i18n="st2_p">Un premier échange pour bien comprendre votre contexte et vos attentes.</p>
+          </div>
+          <div class="etape">
+            <div class="num">3</div>
+            <h3 data-i18n="st3_t">Vous recevez votre devis</h3>
+            <p data-i18n="st3_p">Une proposition claire et personnalisée, gratuite et sans engagement.</p>
+          </div>
+        </div>
+        <a id="lienDevis" href="mailto:gbrddigital@gmail.com?subject=Demande%20de%20devis%20gratuit" class="bouton" data-i18n="q_btn">Demander mon devis gratuit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="conteneur">
+      <h2 data-i18n="c_title">Contact</h2>
+      <p data-i18n="c_text">Une question, un projet de formation ou d'atelier IA ? Écrivez-nous.</p>
+      <a href="mailto:gbrddigital@gmail.com" class="bouton"><span class="email">gbrddigital@gmail.com</span></a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  © 2026 GBRD DigitalIA
+</footer>
+
+<script>
+  var TRADUCTIONS = {
+    fr: {
+      page_title: "GBRD DigitalIA – Conseil et formation en IA",
+      nav_services: "Services", nav_about: "À propos", nav_commit: "Engagements", nav_quote: "Devis gratuit", nav_contact: "Contact",
+      hero_tag: "Conseil & formation en intelligence artificielle",
+      hero_title: "Aider les équipes à <span>comprendre, utiliser et sécuriser l'IA</span>",
+      hero_text: "GBRD DigitalIA accompagne les organisations et les professionnels dans l'acculturation à l'IA, ses usages concrets, et ses enjeux de sécurité et de conformité.",
+      hero_btn1: "Demander un devis gratuit", hero_btn2: "Découvrir les services",
+      serv_title: "Nos services",
+      serv_intro: "Des accompagnements simples et concrets, adaptés au niveau de chaque public, du débutant à l'équipe déjà équipée.",
+      s1_t: "Acculturation à l'IA", s1_p: "Comprendre ce qu'est l'IA, ce qu'elle sait faire et ce qu'elle ne sait pas faire, sans jargon.",
+      s2_t: "Usages de l'IA au travail", s2_p: "Ateliers pratiques pour utiliser les outils d'IA générative de façon efficace et responsable.",
+      s3_t: "Sécurité et conformité", s3_p: "Sensibilisation aux risques des systèmes d'IA et aux règles qui encadrent leur usage, dont l'AI Act européen.",
+      s4_t: "Conception pédagogique", s4_p: "Création de formations et de parcours d'apprentissage pour les organismes de formation et les entreprises.",
+      about_title: "À propos",
+      about_intro: "GBRD DigitalIA intervient depuis 2020 dans la formation et la conception pédagogique.",
+      about_text: "Notre approche s'appuie sur les sciences cognitives et la psycholinguistique : comprendre comment les gens apprennent, pour rendre l'IA accessible à tous, en partant des besoins réels des apprenants et des équipes.",
+      a1: "6 ans d'expérience en formation et conception pédagogique",
+      a2: "Expertise en sciences cognitives et psycholinguistique",
+      a3: "Missions de formation pour des organismes de formation certifiés Qualiopi",
+      a4: "Spécialisation : usages, sécurité et conformité de l'IA",
+      eng_title: "Engagements",
+      eng_intro: "Nous nous engageons pour une IA plus inclusive et pour la place des femmes dans la tech.",
+      e1_t: "Femmes dans la tech", e1_p: "Participation à plusieurs programmes de mentorat de femmes dans la tech.",
+      e2_t: "Tech & humain", e2_p: "Engagement actif dans d'autres programmes qui relient la technologie et l'humain.",
+      e3_t: "Prises de parole", e3_p: "Interventions sur les thèmes Femmes & IA et usages responsables de l'IA.",
+      q_badge: "🎁 Premier devis gratuit",
+      q_title: "Parlons de votre projet, sans engagement",
+      q_intro: "Vous avez un besoin de formation ou d'accompagnement sur l'IA ? Nous étudions votre demande et vous envoyons une proposition adaptée, gratuitement.",
+      st1_t: "Vous nous écrivez", st1_p: "Décrivez votre besoin en quelques lignes : public, objectifs, nombre de personnes.",
+      st2_t: "Nous échangeons", st2_p: "Un premier échange pour bien comprendre votre contexte et vos attentes.",
+      st3_t: "Vous recevez votre devis", st3_p: "Une proposition claire et personnalisée, gratuite et sans engagement.",
+      q_btn: "Demander mon devis gratuit",
+      q_subject: "Demande de devis gratuit",
+      c_title: "Contact",
+      c_text: "Une question, un projet de formation ou d'atelier IA ? Écrivez-nous."
+    },
+    en: {
+      page_title: "GBRD DigitalIA – AI Consulting & Training",
+      nav_services: "Services", nav_about: "About", nav_commit: "Commitments", nav_quote: "Free quote", nav_contact: "Contact",
+      hero_tag: "Artificial intelligence consulting & training",
+      hero_title: "Helping teams <span>understand, use and secure AI</span>",
+      hero_text: "GBRD DigitalIA supports organizations and professionals with AI literacy, practical AI use, and AI security and compliance.",
+      hero_btn1: "Get a free quote", hero_btn2: "Explore our services",
+      serv_title: "Our services",
+      serv_intro: "Simple, hands-on support tailored to every audience, from complete beginners to teams already using AI.",
+      s1_t: "AI literacy", s1_p: "Understand what AI is, what it can do and what it cannot do, without jargon.",
+      s2_t: "AI at work", s2_p: "Practical workshops to use generative AI tools efficiently and responsibly.",
+      s3_t: "Security & compliance", s3_p: "Awareness of AI system risks and of the rules governing their use, including the EU AI Act.",
+      s4_t: "Instructional design", s4_p: "Design of training courses and learning paths for training providers and companies.",
+      about_title: "About",
+      about_intro: "GBRD DigitalIA has been working in training and instructional design since 2020.",
+      about_text: "Our approach is rooted in cognitive science and psycholinguistics: understanding how people learn, to make AI accessible to everyone, starting from the real needs of learners and teams.",
+      a1: "6 years of experience in training and instructional design",
+      a2: "Expertise in cognitive science and psycholinguistics",
+      a3: "Training assignments for Qualiopi-certified training providers",
+      a4: "Focus: AI use, security and compliance",
+      eng_title: "Commitments",
+      eng_intro: "We are committed to a more inclusive AI and to the place of women in tech.",
+      e1_t: "Women in tech", e1_p: "Involvement in several mentoring programs for women in tech.",
+      e2_t: "Tech & people", e2_p: "Active involvement in other programs that bring technology and people together.",
+      e3_t: "Speaking", e3_p: "Talks on Women & AI and on responsible use of AI.",
+      q_badge: "🎁 First quote free",
+      q_title: "Let's talk about your project, with no commitment",
+      q_intro: "Do you need AI training or support? We review your request and send you a tailored proposal, free of charge.",
+      st1_t: "You write to us", st1_p: "Describe your needs in a few lines: audience, goals, number of people.",
+      st2_t: "We talk", st2_p: "A first conversation to fully understand your context and expectations.",
+      st3_t: "You get your quote", st3_p: "A clear, personalized proposal, free and with no commitment.",
+      q_btn: "Request my free quote",
+      q_subject: "Free quote request",
+      c_title: "Contact",
+      c_text: "A question, a training project or an AI workshop in mind? Write to us."
+    },
+    ar: {
+      page_title: "GBRD DigitalIA – استشارات وتدريب في الذكاء الاصطناعي",
+      nav_services: "الخدمات", nav_about: "من نحن", nav_commit: "التزاماتنا", nav_quote: "عرض سعر مجاني", nav_contact: "اتصل بنا",
+      hero_tag: "استشارات وتدريب في الذكاء الاصطناعي",
+      hero_title: "نساعد الفرق على <span>فهم الذكاء الاصطناعي واستخدامه وتأمينه</span>",
+      hero_text: "ترافق GBRD DigitalIA المؤسسات والمهنيين في التعرّف على الذكاء الاصطناعي، واستخداماته العملية، وقضايا الأمن والامتثال المرتبطة به.",
+      hero_btn1: "اطلب عرض سعر مجاني", hero_btn2: "اكتشف خدماتنا",
+      serv_title: "خدماتنا",
+      serv_intro: "مرافقة بسيطة وعملية، تتكيّف مع مستوى كل جمهور، من المبتدئين إلى الفرق التي تستخدم الذكاء الاصطناعي.",
+      s1_t: "التوعية بالذكاء الاصطناعي", s1_p: "فهم ما هو الذكاء الاصطناعي، وما يستطيع فعله وما لا يستطيع، دون مصطلحات معقّدة.",
+      s2_t: "الذكاء الاصطناعي في العمل", s2_p: "ورشات عملية لاستخدام أدوات الذكاء الاصطناعي التوليدي بفعالية ومسؤولية.",
+      s3_t: "الأمن والامتثال", s3_p: "التوعية بمخاطر أنظمة الذكاء الاصطناعي وبالقواعد التي تنظّم استخدامها، ومنها قانون الذكاء الاصطناعي الأوروبي.",
+      s4_t: "التصميم التعليمي", s4_p: "إعداد دورات تدريبية ومسارات تعلّم لمراكز التدريب والشركات.",
+      about_title: "من نحن",
+      about_intro: "تعمل GBRD DigitalIA منذ سنة 2020 في مجال التدريب والتصميم التعليمي.",
+      about_text: "يعتمد نهجنا على العلوم المعرفية واللسانيات النفسية: فهم كيف يتعلّم الناس، لجعل الذكاء الاصطناعي في متناول الجميع، انطلاقًا من الاحتياجات الحقيقية للمتعلّمين والفرق.",
+      a1: "6 سنوات من الخبرة في التدريب والتصميم التعليمي",
+      a2: "خبرة في العلوم المعرفية واللسانيات النفسية",
+      a3: "مهام تدريبية لصالح مراكز تدريب حاصلة على شهادة الجودة Qualiopi",
+      a4: "التخصص: استخدامات الذكاء الاصطناعي وأمنه والامتثال",
+      eng_title: "التزاماتنا",
+      eng_intro: "نلتزم بذكاء اصطناعي أكثر شمولًا وبتعزيز مكانة المرأة في مجال التكنولوجيا.",
+      e1_t: "المرأة في التكنولوجيا", e1_p: "المشاركة في عدة برامج لإرشاد النساء في مجال التكنولوجيا.",
+      e2_t: "التكنولوجيا والإنسان", e2_p: "مشاركة فعّالة في برامج أخرى تجمع بين التكنولوجيا والإنسان.",
+      e3_t: "المداخلات", e3_p: "مداخلات حول المرأة والذكاء الاصطناعي والاستخدام المسؤول للذكاء الاصطناعي.",
+      q_badge: "🎁 أول عرض سعر مجاني",
+      q_title: "لنتحدث عن مشروعك، دون أي التزام",
+      q_intro: "هل تحتاج إلى تدريب أو مرافقة في الذكاء الاصطناعي؟ ندرس طلبك ونرسل لك عرضًا مناسبًا، مجانًا.",
+      st1_t: "تراسلنا", st1_p: "صف احتياجك في بضعة أسطر: الجمهور، الأهداف، عدد الأشخاص.",
+      st2_t: "نتبادل الحديث", st2_p: "محادثة أولى لفهم سياقك وتوقعاتك جيدًا.",
+      st3_t: "تتلقى عرض السعر", st3_p: "عرض واضح ومخصّص، مجاني ودون أي التزام.",
+      q_btn: "اطلب عرض السعر المجاني",
+      q_subject: "طلب عرض سعر مجاني",
+      c_title: "اتصل بنا",
+      c_text: "لديك سؤال أو مشروع تدريب أو ورشة في الذكاء الاصطناعي؟ راسلنا."
+    }
+  };
+
+  function changerLangue(langue) {
+    var t = TRADUCTIONS[langue] || TRADUCTIONS.fr;
+    document.documentElement.lang = langue;
+    document.documentElement.dir = (langue === "ar") ? "rtl" : "ltr";
+    document.title = t.page_title;
+
+    document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      var cle = el.getAttribute("data-i18n");
+      if (t[cle] !== undefined) el.textContent = t[cle];
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) {
+      var cle = el.getAttribute("data-i18n-html");
+      if (t[cle] !== undefined) el.innerHTML = t[cle];
+    });
+
+    var lien = document.getElementById("lienDevis");
+    if (lien) lien.href = "mailto:gbrddigital@gmail.com?subject=" + encodeURIComponent(t.q_subject);
+
+    document.querySelectorAll(".langues button").forEach(function (b) {
+      b.classList.toggle("actif", b.getAttribute("data-lang") === langue);
+    });
+
+    try { localStorage.setItem("langue", langue); } catch (e) {}
+  }
+
+  document.querySelectorAll(".langues button").forEach(function (b) {
+    b.addEventListener("click", function () { changerLangue(b.getAttribute("data-lang")); });
+  });
+
+  var langueSauvee = null;
+  try { langueSauvee = localStorage.getItem("langue"); } catch (e) {}
+  if (langueSauvee && TRADUCTIONS[langueSauvee]) changerLangue(langueSauvee);
+</script>
+
+</body>
+</html>
